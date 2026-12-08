@@ -5,7 +5,7 @@
 # MARK line, so the log shows what changed just before and after it.
 # Also logged, with the time: power events from the kernel (udev: charger and battery changes) and, if you may read it,
 # kernel messages about USB-C / power. Nothing here changes any setting; it only reads.
-#   tools/framework-laptop/powerwatch.sh [--out FILE]          default FILE: tools/framework-laptop/results/powerwatch-DATE.log (appended to)
+#   ./powerwatch.sh [--out FILE]          default FILE: ./results/powerwatch-DATE.log (appended to)
 # Stop it with Ctrl-C. Test overrides: PW_SYS (the /sys/class folder), PW_TICK (seconds between looks, default 1).
 SYS=${PW_SYS:-/sys/class}
 TICK=${PW_TICK:-1}

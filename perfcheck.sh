@@ -2,33 +2,33 @@
 # perfcheck.sh: is this Linux laptop giving all the speed it can, on power and on battery? Read-only except for a short
 # all-core load (a few seconds) to see what clock the CPU really reaches. Run it on the machine itself, not in a container.
 #
-#   tools/framework-laptop/perfcheck.sh                 power source, power profile, clock limits, a short load test, temperatures
-#   tools/framework-laptop/perfcheck.sh --ollama        also: is Ollama using the machine well (threads, CPU used, swap, keep-alive, disk)
-#   tools/framework-laptop/perfcheck.sh --no-load       skip the load test (the clock then shows idle speed, which is always low)
-#   tools/framework-laptop/perfcheck.sh --secs 10       how long the load test runs (default 8)
-#   tools/framework-laptop/perfcheck.sh --paste         only the plain-text block to paste into a chat, no colour
-#   tools/framework-laptop/perfcheck.sh --plain         no colour on the screen
-#   tools/framework-laptop/perfcheck.sh --temp-unit C   temperatures: the unit shown first (F or C; default F, or set FRAMEWORK_TEMP_UNIT=C). The other unit
+#   ./perfcheck.sh                 power source, power profile, clock limits, a short load test, temperatures
+#   ./perfcheck.sh --ollama        also: is Ollama using the machine well (threads, CPU used, swap, keep-alive, disk)
+#   ./perfcheck.sh --no-load       skip the load test (the clock then shows idle speed, which is always low)
+#   ./perfcheck.sh --secs 10       how long the load test runs (default 8)
+#   ./perfcheck.sh --paste         only the plain-text block to paste into a chat, no colour
+#   ./perfcheck.sh --plain         no colour on the screen
+#   ./perfcheck.sh --temp-unit C   temperatures: the unit shown first (F or C; default F, or set FRAMEWORK_TEMP_UNIT=C). The other unit
 #                                      follows in parentheses, e.g. 190 F (88 C); long lists show only the first unit.
-#   tools/framework-laptop/perfcheck.sh --heat [SECS]   a heat test: full load for SECS (default 60) then 10 s of rest, sampled every second: temperature,
+#   ./perfcheck.sh --heat [SECS]   a heat test: full load for SECS (default 60) then 10 s of rest, sampled every second: temperature,
 #                                      clock, CPU watts, fan speed and the CPU's thermal status. It says when the clock first fell,
 #                                      when it first throttled, whether the fan was flat out while the CPU kept heating, and how fast
 #                                      it cooled. Run with sudo (and msr-tools) to add the CPU's own thermal status and headroom.
-#   tools/framework-laptop/perfcheck.sh --cap-test [W,W,..]   the same full load at several CPU sustained-power caps (default: the current one, then 80, 65
+#   ./perfcheck.sh --cap-test [W,W,..]   the same full load at several CPU sustained-power caps (default: the current one, then 80, 65
 #                                      and 50% of it), to see whether a lower cap keeps the speed and runs cooler. Needs root: it changes
 #                                      the limit through /sys and puts it back when it ends or is interrupted.
-#   tools/framework-laptop/perfcheck.sh --thread-test [N,N,..]  the same load with several thread counts (default: all threads, then 12, 8, 6, 4)
+#   ./perfcheck.sh --thread-test [N,N,..]  the same load with several thread counts (default: all threads, then 12, 8, 6, 4)
 #                                      Both tests use busy loops (a compute-only measure) unless you give --model NAME, which uses real
 #                                      Ollama text generation and reports tokens per second. Also: --case-secs S (default 40; the last half
 #                                      is measured), --threads N (threads for --cap-test; default all, or 12 with --model),
 #                                      --tokens N (tokens per request with --model, default 128). They take several minutes.
-#   tools/framework-laptop/perfcheck.sh --sudo          on a Framework laptop, let framework_tool ask for your sudo password (otherwise it is only
+#   ./perfcheck.sh --sudo          on a Framework laptop, let framework_tool ask for your sudo password (otherwise it is only
 #                                      used when sudo needs no password, or when this script is run with sudo)
-#   tools/framework-laptop/perfcheck.sh --power         only power: source, battery health, charge limit, power flow over time, charger, CPU watts
-#   tools/framework-laptop/perfcheck.sh --watch [SECS] watch for changes (default 60 s): charger plugged and unplugged, battery state, power profile,
+#   ./perfcheck.sh --power         only power: source, battery health, charge limit, power flow over time, charger, CPU watts
+#   ./perfcheck.sh --watch [SECS] watch for changes (default 60 s): charger plugged and unplugged, battery state, power profile,
 #                                      screen brightness, CPU clock. Use it when the screen dims and brightens by itself.
-#   tools/framework-laptop/perfcheck.sh --out FILE      save the report here (a file name, or a folder to put it in)
-#   tools/framework-laptop/perfcheck.sh --no-save       do not save a file
+#   ./perfcheck.sh --out FILE      save the report here (a file name, or a folder to put it in)
+#   ./perfcheck.sh --no-save       do not save a file
 #
 # On a Framework laptop with framework_tool installed (on the PATH or in ~/.cargo/bin), a section "Embedded controller" adds what
 # the laptop's own controller says: charger input limit, fan and temperatures, battery charge limit, firmware image.

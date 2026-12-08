@@ -1,7 +1,7 @@
 # framework-laptop
 
 Checks and tuning for a Framework Laptop 12th Gen (i7-1260P) that runs a 7B vision model (qwen2.5vl:7b on Ollama) on the CPU.
-Self-contained: copy this folder anywhere and the scripts keep working (reports are saved in `results/` beside them).
+Self-contained: copy this repo anywhere and the scripts keep working (reports are saved in `results/` beside them).
 
 ## Purpose
 Find out why the model ran slowly and tune the laptop for it. Two findings so far:
@@ -37,7 +37,7 @@ Find out why the model ran slowly and tune the laptop for it. Two findings so fa
 The install and undo commands are in the header of `cpu-power-cap.service`. The checker is installed as
 `/usr/local/sbin/cpu-power-cap-check`.
 
-## Moving this folder out of the parent repo
-Nothing here uses other files in the parent repo. The one name that mentions it is the setting `FRAMEWORK_TEMP_UNIT`
-(temperature unit, default F; `--temp-unit` does the same). The paths in the script headers read
-`tools/framework-laptop/`; replace that prefix after moving.
+## History
+This repo was extracted (with its history) from `tools/framework-laptop/` on 2026-12-07; nothing
+here uses other files from that repo. One name still mentions it: the setting `FRAMEWORK_TEMP_UNIT` (temperature unit,
+default F; `--temp-unit` does the same), kept for compatibility.

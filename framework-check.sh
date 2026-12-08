@@ -3,14 +3,14 @@
 # and limits. It asks the laptop's own controller through the open-source framework_tool, and adds the matching facts
 # from Linux (clock, cooling devices, services, BIOS). Read-only: it changes nothing. Run it on the Framework itself.
 #
-#   tools/framework-laptop/framework-check.sh              everything, to the screen and to a file
-#   tools/framework-laptop/framework-check.sh --updates    also ask fwupd for firmware updates (needs the network)
-#   tools/framework-laptop/framework-check.sh --out FILE   save here (a file name, or a folder to put it in)
-#   tools/framework-laptop/framework-check.sh --no-save    do not save a file
-#   tools/framework-laptop/framework-check.sh --no-sudo    do not use sudo (framework_tool then only works if you are root)
-#   tools/framework-laptop/framework-check.sh --temp-unit C   temperatures: the unit shown first (F or C; default F, or set FRAMEWORK_TEMP_UNIT=C); the
+#   ./framework-check.sh              everything, to the screen and to a file
+#   ./framework-check.sh --updates    also ask fwupd for firmware updates (needs the network)
+#   ./framework-check.sh --out FILE   save here (a file name, or a folder to put it in)
+#   ./framework-check.sh --no-save    do not save a file
+#   ./framework-check.sh --no-sudo    do not use sudo (framework_tool then only works if you are root)
+#   ./framework-check.sh --temp-unit C   temperatures: the unit shown first (F or C; default F, or set FRAMEWORK_TEMP_UNIT=C); the
 #                                      other follows in parentheses, e.g. 190 F (88 C). Same setting as perfcheck.sh.
-#   tools/framework-laptop/framework-check.sh --plain      no colour on the screen
+#   ./framework-check.sh --plain      no colour on the screen
 #
 # The report is saved next to the script, in results/, as framework-check-<date>-<time>.txt, as plain text,
 # so it can be reviewed later or shared. framework_tool needs root to read the controller; the script uses sudo for those
