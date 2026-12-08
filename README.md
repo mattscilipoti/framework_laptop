@@ -38,6 +38,6 @@ The install and undo commands are in the header of `cpu-power-cap.service`. The 
 `/usr/local/sbin/cpu-power-cap-check`.
 
 ## History
-This repo was extracted (with its history) from `tools/framework-laptop/` on 2026-12-07; nothing
-here uses other files from that repo. One name still mentions it: the setting `FRAMEWORK_TEMP_UNIT` (temperature unit,
-default F; `--temp-unit` does the same), kept for compatibility.
+This repo was extracted (with its history) from a `tools/framework-laptop/` subfolder of a larger private repo on
+2026-12-07; nothing here depends on that repo. The battery serial number and private paths in the archived reports
+were redacted. The temperature unit is set with `FRAMEWORK_TEMP_UNIT` (default F; `--temp-unit` does the same).
